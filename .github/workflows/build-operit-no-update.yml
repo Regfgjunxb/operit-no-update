@@ -192,6 +192,10 @@ jobs:
               '    suspend fun fetchDisplayableAnnouncement(locale: Locale = Locale.getDefault()): RemoteAnnouncementDisplay? {\n'
               '        return null // [operit-no-update] disable remote announcement dialog\n'
               '    }\n'
+              '\n'
+              '    private suspend fun unusedFetchDisplayableAnnouncement(locale: Locale = Locale.getDefault()): RemoteAnnouncementDisplay? {\n'
+              '        return withContext(Dispatchers.IO) {\n'
+              '            runCatching {\n'
           )
           ma = Path('app/src/main/java/com/ai/assistance/operit/ui/main/MainActivity.kt')
           ma_old = '            delay(3000)\n            checkForUpdates()'
