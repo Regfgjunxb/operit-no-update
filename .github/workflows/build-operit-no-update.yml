@@ -192,10 +192,6 @@ jobs:
               '    suspend fun fetchDisplayableAnnouncement(locale: Locale = Locale.getDefault()): RemoteAnnouncementDisplay? {\n'
               '        return null // [operit-no-update] disable remote announcement dialog\n'
               '    }\n'
-              '\n'
-              '    private fun unusedFetchDisplayableAnnouncement(locale: Locale = Locale.getDefault()): RemoteAnnouncementDisplay? {\n'
-              '        return withContext(Dispatchers.IO) {\n'
-              '            runCatching {\n'
           )
           ma = Path('app/src/main/java/com/ai/assistance/operit/ui/main/MainActivity.kt')
           ma_old = '            delay(3000)\n            checkForUpdates()'
@@ -208,11 +204,18 @@ jobs:
               '                    is UpdateStatus.Available -> Unit // [operit-no-update] disabled\n'
               '                    is UpdateStatus.PatchAvailable -> Unit // [operit-no-update] disabled'
           )
+          pdf = Path('app/src/main/java/com/ai/assistance/operit/util/HtmlPdfWriter.kt')
+          pdf_old = '        PdfDocument().use { layers ->'
+          pdf_new = '        val layers = PdfDocument()\n        try {'
+          pdf_tail_old = '            layers.writeTo(bytes)\n        }\n        return bytes.toByteArray()'
+          pdf_tail_new = '            layers.writeTo(bytes)\n        } finally {\n            layers.close()\n        }\n        return bytes.toByteArray()'
 
           for path, old, new in [
               (ann, ann_old, ann_new),
               (ma, ma_old, ma_new),
               (ma, toast_old, toast_new),
+              (pdf, pdf_old, pdf_new),
+              (pdf, pdf_tail_old, pdf_tail_new),
           ]:
               text = path.read_text(encoding='utf-8')
               count = text.count(old)
