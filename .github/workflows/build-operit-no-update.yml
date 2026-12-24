@@ -214,12 +214,20 @@ jobs:
           pdf_tail_old = '            layers.writeTo(bytes)\n        }\n        return bytes.toByteArray()'
           pdf_tail_new = '            layers.writeTo(bytes)\n        } finally {\n            layers.close()\n        }\n        return bytes.toByteArray()'
 
+          gem = Path('app/src/main/java/com/ai/assistance/operit/api/chat/llmprovider/GeminiProvider.kt')
+          gem_assistant_old = '                    PromptTurnKind.ASSISTANT -> {\n                        val functionCallPayload = parseXmlToolCalls(content)\n                        if (functionCallPayload.functionCalls.isNotEmpty()) {'
+          gem_assistant_new = '                    PromptTurnKind.ASSISTANT -> {\n                        val functionCallPayload = parseXmlToolCalls(content)\n                        if (functionCallPayload.functionCalls.size == 1 && functionCallPayload.thoughtSignature != null) {'
+          gem_toolcall_old = '                    PromptTurnKind.TOOL_CALL -> {\n                        val functionCallPayload = parseXmlToolCalls(content)\n                        if (functionCallPayload.functionCalls.isNotEmpty()) {'
+          gem_toolcall_new = '                    PromptTurnKind.TOOL_CALL -> {\n                        val functionCallPayload = parseXmlToolCalls(content)\n                        if (functionCallPayload.functionCalls.size == 1 && functionCallPayload.thoughtSignature != null) {'
+
           for path, old, new in [
               (ann, ann_old, ann_new),
               (ma, ma_old, ma_new),
               (ma, toast_old, toast_new),
               (pdf, pdf_old, pdf_new),
               (pdf, pdf_tail_old, pdf_tail_new),
+              (gem, gem_assistant_old, gem_assistant_new),
+              (gem, gem_toolcall_old, gem_toolcall_new),
           ]:
               text = path.read_text(encoding='utf-8')
               count = text.count(old)
