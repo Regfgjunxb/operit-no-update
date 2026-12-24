@@ -312,6 +312,8 @@ jobs:
           if [ -z "$APKSIGNER" ]; then echo 'APKSIGNER_NOT_FOUND' >&2; exit 2; fi
           echo "APK_FILE=$APK_FILE"
           echo "APKSIGNER=$APKSIGNER"
+          echo "=== APKSIGNER_VERIFY_RAW ==="
+          { "$APKSIGNER" verify --verbose --print-certs "$APK_FILE" 2>&1 || true; } | head -n 80
           get_apk_sha256() {
             { "$APKSIGNER" verify --verbose --print-certs "$1" 2>&1 || true; } | awk '
               /Signer #1 certificate SHA-256 digest:/ { gsub(/[^A-Fa-f0-9]/, "", $NF); print tolower($NF); exit }
