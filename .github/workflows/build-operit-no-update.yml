@@ -182,6 +182,23 @@ jobs:
           curl -sSL "https://raw.githubusercontent.com/Regfgjunxb/operit-no-update/main/ci/ui3.patch.gz.b64" | base64 -d | gzip -d > /tmp/ui3.patch
           patch -p1 -N < /tmp/ui3.patch
 
+      - name: Switch message menu from long press to double tap
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+          path = Path('app/src/main/java/com/ai/assistance/operit/ui/features/chat/components/ChatArea.kt')
+          text = path.read_text(encoding='utf-8')
+          old = '                onLongClick = { ' + chr(10) + '                    if (!isMultiSelectMode && isActionable) {'
+          new = '                onDoubleClick = {' + chr(10) + '                    if (!isMultiSelectMode && isActionable) {'
+          count = text.count(old)
+          if count != 1:
+              raise SystemExit(f'Expected exactly one message menu long click, found {count}')
+          path.write_text(text.replace(old, new, 1), encoding='utf-8')
+          print('MESSAGE_MENU_GESTURE=DOUBLE_TAP')
+          PY
+
       - name: Disable forced updates, update toast and remote announcement popup
         shell: bash
         run: |
