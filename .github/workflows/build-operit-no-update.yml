@@ -294,7 +294,7 @@ jobs:
           chmod +x ./gradlew
           ./gradlew "$gradle_task" --stacktrace --no-daemon
           echo "=== FIXED_KEYSTORE_FINGERPRINT ==="
-          EXPECTED_SHA256=$(keytool -list -v -keystore "$HOME/.android/debug.keystore" -storepass android -alias androiddebugkey | awk '/SHA256:/ {gsub(/ /,"",$2); print $2; exit}')
+          EXPECTED_SHA256=$(keytool -list -v -keystore "$HOME/.android/debug.keystore" -storepass android -alias androiddebugkey | awk '/SHA256:/ {print $NF; exit}' | tr 'A-F' 'a-f' | tr -d ':')
           echo "EXPECTED_SHA256=$EXPECTED_SHA256"
           APK_FILE=$(find app/build/outputs/apk/debug -name '*.apk' -type f | head -n 1)
           if [ -z "$APK_FILE" ]; then echo 'APK_NOT_FOUND' >&2; exit 2; fi
@@ -302,8 +302,22 @@ jobs:
           if [ -z "$APKSIGNER" ]; then echo 'APKSIGNER_NOT_FOUND' >&2; exit 2; fi
           echo "APK_FILE=$APK_FILE"
           echo "APKSIGNER=$APKSIGNER"
+          get_apk_sha256() {
+            "$APKSIGNER" verify --verbose --print-certs "$1" | awk '/Signer #1 certificate SHA-256 digest:/ {print $NF; exit}' | tr 'A-F' 'a-f' | tr -d ':'
+          }
+          ACTUAL_SHA256=$(get_apk_sha256 "$APK_FILE")
+          echo "ACTUAL_SHA256_BEFORE_FALLBACK=$ACTUAL_SHA256"
+          if [ "$ACTUAL_SHA256" != "$EXPECTED_SHA256" ]; then
+            echo "SIGNING_MISMATCH_BEFORE_FALLBACK: re-signing APK with fixed keystore"
+            "$APKSIGNER" sign --ks "$HOME/.android/debug.keystore" \
+              --ks-key-alias androiddebugkey --ks-pass pass:android --key-pass pass:android \
+              --v1-signing-enabled true --v2-signing-enabled true --v3-signing-enabled true \
+              --out "$APK_FILE.fixed.apk" "$APK_FILE"
+            mv -f "$APK_FILE.fixed.apk" "$APK_FILE"
+            ACTUAL_SHA256=$(get_apk_sha256 "$APK_FILE")
+            echo "ACTUAL_SHA256_AFTER_FALLBACK=$ACTUAL_SHA256"
+          fi
           "$APKSIGNER" verify --verbose --print-certs "$APK_FILE" | grep -E 'Signer #1 certificate SHA-256|APK signature scheme'
-          ACTUAL_SHA256=$("$APKSIGNER" verify --verbose --print-certs "$APK_FILE" | awk '/Signer #1 certificate SHA-256 digest:/ {print $NF; exit}' | tr 'A-F' 'a-f' | tr -d ':')
           echo "ACTUAL_SHA256=$ACTUAL_SHA256"
           if [ "$ACTUAL_SHA256" != "$EXPECTED_SHA256" ]; then
             echo 'SIGNING_MISMATCH: APK not signed by fixed debug keystore' >&2
