@@ -292,7 +292,7 @@ jobs:
             *) echo "Unsupported workflow event: $EVENT_NAME" >&2; exit 2 ;;
           esac
           chmod +x ./gradlew
-          ./gradlew "$gradle_task" --stacktrace --no-daemon 2>&1 | tee /tmp/operit_gradle.log
+          ./gradlew "$gradle_task" --stacktrace --no-daemon
           echo "=== FIXED_KEYSTORE_FINGERPRINT ==="
           EXPECTED_SHA256=$(keytool -list -v -keystore "$HOME/.android/debug.keystore" -storepass android -alias androiddebugkey | awk '/SHA256:/ {print $NF; exit}' | tr 'A-F' 'a-f' | tr -d ':')
           echo "EXPECTED_SHA256=$EXPECTED_SHA256"
