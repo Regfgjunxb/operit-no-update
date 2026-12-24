@@ -1,0 +1,39 @@
+KEYSTORE_SIZE=2666
+HOME=/home/runner
+ANDROID_USER_HOME=unset
+ANDROID_SDK_HOME=unset
+---LIST_ANDROID_PASS---
+Keystore type: PKCS12
+Keystore provider: SUN
+
+Your keystore contains 1 entry
+
+androiddebugkey, Dec 24, 2026, PrivateKeyEntry, 
+Certificate fingerprint (SHA-256): B7:B0:C4:4F:42:AD:C2:8E:54:39:D6:ED:75:7E:70:58:16:70:10:9C:D9:5D:51:DF:AA:D4:A2:DA:95:33:FA:89
+---DETAIL_ANDROIDDEBUGKEY---
+Alias name: androiddebugkey
+Creation date: Dec 24, 2026
+Entry type: PrivateKeyEntry
+Certificate chain length: 1
+Certificate[1]:
+Owner: CN=Android Debug, O=Android, C=US
+Issuer: CN=Android Debug, O=Android, C=US
+Serial number: 9d9dd84e4a82a264
+Valid from: Thu Dec 24 03:19:57 UTC 2026 until: Sat Dec 16 03:19:57 UTC 2056
+Certificate fingerprints:
+	 SHA1: 07:9C:53:7D:7A:95:82:F7:60:9D:49:32:48:1C:9D:DC:DA:63:1D:F5
+	 SHA256: B7:B0:C4:4F:42:AD:C2:8E:54:39:D6:ED:75:7E:70:58:16:70:10:9C:D9:5D:51:DF:AA:D4:A2:DA:95:33:FA:89
+Signature algorithm name: SHA256withRSA
+Subject Public Key Algorithm: 2048-bit RSA key
+Version: 3
+
+Extensions: 
+
+#1: ObjectId: 2.5.29.14 Criticality=false
+SubjectKeyIdentifier [
+KeyIdentifier [
+0000: E1 4C 90 05 3C D7 5B F1   D8 9F 88 76 70 24 CA 8C  .L..<.[....vp$..
+0010: A6 96 BA FE                                        ....
+]
+]
+
