@@ -1,39 +1,35 @@
-KEYSTORE_SIZE=2666
+ENV_AFTER_SETUP_ANDROID
+ANDROID_HOME=/usr/local/lib/android/sdk
+ANDROID_NDK=/usr/local/lib/android/sdk/ndk/27.3.13750724
+ANDROID_NDK_HOME=/usr/local/lib/android/sdk/ndk/27.3.13750724
+ANDROID_NDK_LATEST_HOME=/usr/local/lib/android/sdk/ndk/30.0.16248370
+ANDROID_NDK_ROOT=/usr/local/lib/android/sdk/ndk/27.3.13750724
+ANDROID_SDK_ROOT=/usr/local/lib/android/sdk
+ANT_HOME=/usr/share/ant
+GITHUB_ARTIFACTS=/home/runner/work/_temp/_runner_file_commands/artifacts_5424f0eb-04b9-446b-b34d-2878bbc3a01a
+GITHUB_ARTIFACTS_LIST=/home/runner/work/_temp/_runner_file_commands/artifacts_list_5424f0eb-04b9-446b-b34d-2878bbc3a01a
+GITHUB_ENV=/home/runner/work/_temp/_runner_file_commands/set_env_5424f0eb-04b9-446b-b34d-2878bbc3a01a
+GITHUB_EVENT_PATH=/home/runner/work/_temp/_github_workflow/event.json
+GITHUB_OUTPUT=/home/runner/work/_temp/_runner_file_commands/set_output_5424f0eb-04b9-446b-b34d-2878bbc3a01a
+GITHUB_PATH=/home/runner/work/_temp/_runner_file_commands/add_path_5424f0eb-04b9-446b-b34d-2878bbc3a01a
+GITHUB_STATE=/home/runner/work/_temp/_runner_file_commands/save_state_5424f0eb-04b9-446b-b34d-2878bbc3a01a
+GITHUB_STEP_SUMMARY=/home/runner/work/_temp/_runner_file_commands/step_summary_5424f0eb-04b9-446b-b34d-2878bbc3a01a
+GITHUB_WORKSPACE=/home/runner/work/operit-no-update/operit-no-update
+GRADLE_HOME=/usr/share/gradle-9.9.3
 HOME=/home/runner
-ANDROID_USER_HOME=unset
-ANDROID_SDK_HOME=unset
----LIST_ANDROID_PASS---
-Keystore type: PKCS12
-Keystore provider: SUN
-
-Your keystore contains 1 entry
-
-androiddebugkey, Dec 24, 2026, PrivateKeyEntry, 
-Certificate fingerprint (SHA-256): B7:B0:C4:4F:42:AD:C2:8E:54:39:D6:ED:75:7E:70:58:16:70:10:9C:D9:5D:51:DF:AA:D4:A2:DA:95:33:FA:89
----DETAIL_ANDROIDDEBUGKEY---
-Alias name: androiddebugkey
-Creation date: Dec 24, 2026
-Entry type: PrivateKeyEntry
-Certificate chain length: 1
-Certificate[1]:
-Owner: CN=Android Debug, O=Android, C=US
-Issuer: CN=Android Debug, O=Android, C=US
-Serial number: 9d9dd84e4a82a264
-Valid from: Thu Dec 24 03:19:57 UTC 2026 until: Sat Dec 16 03:19:57 UTC 2056
-Certificate fingerprints:
-	 SHA1: 07:9C:53:7D:7A:95:82:F7:60:9D:49:32:48:1C:9D:DC:DA:63:1D:F5
-	 SHA256: B7:B0:C4:4F:42:AD:C2:8E:54:39:D6:ED:75:7E:70:58:16:70:10:9C:D9:5D:51:DF:AA:D4:A2:DA:95:33:FA:89
-Signature algorithm name: SHA256withRSA
-Subject Public Key Algorithm: 2048-bit RSA key
-Version: 3
-
-Extensions: 
-
-#1: ObjectId: 2.5.29.14 Criticality=false
-SubjectKeyIdentifier [
-KeyIdentifier [
-0000: E1 4C 90 05 3C D7 5B F1   D8 9F 88 76 70 24 CA 8C  .L..<.[....vp$..
-0010: A6 96 BA FE                                        ....
-]
-]
-
+HOMEBREW_CLEANUP_PERIODIC_FULL_DAYS=3650
+HOMEBREW_NO_AUTO_UPDATE=1
+JAVA_HOME=/usr/lib/jvm/temurin-17-jdk-amd64
+JAVA_HOME_11_X64=/usr/lib/jvm/temurin-11-jdk-amd64
+JAVA_HOME_17_X64=/usr/lib/jvm/temurin-17-jdk-amd64
+JAVA_HOME_21_X64=/usr/lib/jvm/temurin-21-jdk-amd64
+JAVA_HOME_25_X64=/usr/lib/jvm/temurin-25-jdk-amd64
+JAVA_HOME_8_X64=/usr/lib/jvm/temurin-8-jdk-amd64
+NVM_DIR=/home/runner/.nvm
+PATH=/usr/local/lib/android/sdk/platform-tools:/usr/local/lib/android/sdk/cmdline-tools/16.0/bin:/snap/bin:/home/runner/.local/bin:/opt/pipx_bin:/home/runner/.cargo/bin:/home/runner/.config/composer/vendor/bin:/usr/local/.ghcup/bin:/home/runner/.dotnet/tools:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
+PIPX_HOME=/opt/pipx
+PWD=/home/runner/work/operit-no-update/operit-no-update
+RUNNER_TEMP=/home/runner/work/_temp
+RUNNER_WORKSPACE=/home/runner/work/operit-no-update
+XDG_CONFIG_HOME=/home/runner/.config
+---GITHUB_ENV---
