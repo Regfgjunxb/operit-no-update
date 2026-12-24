@@ -266,6 +266,8 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          export ANDROID_USER_HOME="${ANDROID_USER_HOME:-$HOME/.android}"
+          echo "ANDROID_USER_HOME=$ANDROID_USER_HOME" >> "$GITHUB_ENV"
           mkdir -p "$HOME/.android" "$ANDROID_SDK_ROOT" "$ANDROID_USER_HOME"
           for ks in \
             "$HOME/.android/debug.keystore" \
