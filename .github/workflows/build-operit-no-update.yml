@@ -313,7 +313,7 @@ jobs:
           echo "APK_FILE=$APK_FILE"
           echo "APKSIGNER=$APKSIGNER"
           get_apk_sha256() {
-            "$APKSIGNER" verify --verbose --print-certs "$1" | awk '/Signer #1 certificate SHA-256 digest:/ {print $NF; exit}' | tr 'A-F' 'a-f' | tr -d ':'
+            "$APKSIGNER" verify --verbose --print-certs "$1" 2>&1 | grep -i 'SHA-256 digest' | head -n 1 | awk '{print $NF}' | tr 'A-F' 'a-f' | tr -d ':'
           }
           ACTUAL_SHA256=$(get_apk_sha256 "$APK_FILE")
           echo "ACTUAL_SHA256_BEFORE_FALLBACK=$ACTUAL_SHA256"
