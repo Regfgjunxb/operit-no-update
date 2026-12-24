@@ -10,27 +10,21 @@ jobs:
       - uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd # v5
         with:
           persist-credentials: true
-      - name: Check fixed keystore fingerprint
-        env:
-          FIXED_DEBUG_KEYSTORE_B64: ${{ secrets.FIXED_DEBUG_KEYSTORE_B64 }}
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@9fc6c4e9069bf8d3d10b2204b1fb8f6ef7065407 # v3.2.2
+        with:
+          packages: ''
+      - name: Print env after setup-android
         shell: bash
         run: |
-          set -euo pipefail
-          mkdir -p "$HOME/.android"
-          printf '%s' "$FIXED_DEBUG_KEYSTORE_B64" | base64 -d > "$HOME/.android/debug.keystore"
-          chmod 600 "$HOME/.android/debug.keystore"
           {
-            echo "KEYSTORE_SIZE=$(stat -c%s "$HOME/.android/debug.keystore")"
-            echo "HOME=$HOME"
-            echo "ANDROID_USER_HOME=${ANDROID_USER_HOME:-unset}"
-            echo "ANDROID_SDK_HOME=${ANDROID_SDK_HOME:-unset}"
-            echo "---LIST_ANDROID_PASS---"
-            keytool -list -keystore "$HOME/.android/debug.keystore" -storepass android 2>&1 || echo "LIST_ANDROID_PASS_FAILED"
-            echo "---DETAIL_ANDROIDDEBUGKEY---"
-            keytool -list -v -keystore "$HOME/.android/debug.keystore" -storepass android -alias androiddebugkey 2>&1 || echo "DETAIL_DEFAULT_ALIAS_FAILED"
+            echo "ENV_AFTER_SETUP_ANDROID"
+            env | grep -iE 'ANDROID|HOME|GRADLE_USER|USER_HOME' | sort
+            echo "---GITHUB_ENV---"
+            cat "$GITHUB_ENV" || true
           } > fp.txt
           git config user.name github-actions
           git config user.email actions@github.com
           git add fp.txt
-          git commit -m "tmp: signing fp" || true
+          git commit -m "tmp: env after setup-android" || true
           git push origin HEAD:main
