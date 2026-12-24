@@ -219,6 +219,20 @@ jobs:
           gem_assistant_new = '                    PromptTurnKind.ASSISTANT -> {\n                        val functionCallPayload = parseXmlToolCalls(content)\n                        if (functionCallPayload.functionCalls.size == 1 && functionCallPayload.thoughtSignature != null) {'
           gem_toolcall_old = '                    PromptTurnKind.TOOL_CALL -> {\n                        val functionCallPayload = parseXmlToolCalls(content)\n                        if (functionCallPayload.functionCalls.isNotEmpty()) {'
           gem_toolcall_new = '                    PromptTurnKind.TOOL_CALL -> {\n                        val functionCallPayload = parseXmlToolCalls(content)\n                        if (functionCallPayload.functionCalls.size == 1 && functionCallPayload.thoughtSignature != null) {'
+          gem_url_old = '        val requestUrl = "$baseUrl/v1beta/models/$modelName:$method"'
+          gem_url_new = (
+              '        val requestUrl = if (isStreaming) {\n'
+              '            "$baseUrl/v1beta/models/$modelName:$method?alt=sse"\n'
+              '        } else {\n'
+              '            "$baseUrl/v1beta/models/$modelName:$method"\n'
+              '        }'
+          )
+          gem_hdr_old = '                .addHeader("Content-Type", "application/json")\n                .build()'
+          gem_hdr_new = (
+              '                .addHeader("Content-Type", "application/json")\n'
+              '                .let { if (isStreaming) it.addHeader("Accept", "text/event-stream") else it }\n'
+              '                .build()'
+          )
 
           for path, old, new in [
               (ann, ann_old, ann_new),
@@ -228,6 +242,8 @@ jobs:
               (pdf, pdf_tail_old, pdf_tail_new),
               (gem, gem_assistant_old, gem_assistant_new),
               (gem, gem_toolcall_old, gem_toolcall_new),
+              (gem, gem_url_old, gem_url_new),
+              (gem, gem_hdr_old, gem_hdr_new),
           ]:
               text = path.read_text(encoding='utf-8')
               count = text.count(old)
