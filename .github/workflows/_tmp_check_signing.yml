@@ -1,0 +1,29 @@
+name: tmp check signing
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check fixed keystore fingerprint
+        env:
+          FIXED_DEBUG_KEYSTORE_B64: ${{ secrets.FIXED_DEBUG_KEYSTORE_B64 }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$HOME/.android"
+          printf '%s' "$FIXED_DEBUG_KEYSTORE_B64" | base64 -d > "$HOME/.android/debug.keystore"
+          chmod 600 "$HOME/.android/debug.keystore"
+          echo "KEYSTORE_SIZE=$(stat -c%s "$HOME/.android/debug.keystore")" > fp.txt
+          echo "HOME=$HOME" >> fp.txt
+          echo "ANDROID_USER_HOME=${ANDROID_USER_HOME:-unset}" >> fp.txt
+          keytool -list -v -keystore "$HOME/.android/debug.keystore" -storepass android -alias androiddebugkey >> fp.txt 2>&1 || echo "KEYTOOL_DEFAULT_PASS_FAILED" >> fp.txt
+          echo "---GITHUB_ENV---" >> fp.txt
+          env | grep -iE 'ANDROID|HOME|GRADLE_USER' >> fp.txt || true
+          git config user.name github-actions
+          git config user.email actions@github.com
+          git add fp.txt
+          git commit -m "tmp: signing fp" || true
+          git push origin HEAD:main
