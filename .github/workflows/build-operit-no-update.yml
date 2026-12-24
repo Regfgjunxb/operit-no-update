@@ -266,10 +266,16 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          mkdir -p "$HOME/.android"
-          printf '%s' "$FIXED_DEBUG_KEYSTORE_B64" | base64 -d > "$HOME/.android/debug.keystore"
-          chmod 600 "$HOME/.android/debug.keystore"
+          mkdir -p "$HOME/.android" "$ANDROID_SDK_ROOT" "$ANDROID_USER_HOME"
+          for ks in \
+            "$HOME/.android/debug.keystore" \
+            "$ANDROID_SDK_ROOT/debug.keystore" \
+            "$ANDROID_USER_HOME/debug.keystore"; do
+            printf '%s' "$FIXED_DEBUG_KEYSTORE_B64" | base64 -d > "$ks"
+            chmod 600 "$ks"
+          done
           echo "FIXED_DEBUG_KEYSTORE_READY"
+          keytool -list -v -keystore "$HOME/.android/debug.keystore" -storepass android -alias androiddebugkey | grep -E 'SHA256|Serial number|Valid from'
 
       - name: Run Gradle build
         env:
