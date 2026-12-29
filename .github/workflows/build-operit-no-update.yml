@@ -41,7 +41,7 @@ jobs:
         uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd # v5
         with:
           repository: AAswordman/Operit
-          ref: main
+          ref: 5311d673a40ab013bec183b727b4ce69e79427b3
           fetch-depth: 1
           persist-credentials: false
           submodules: false
