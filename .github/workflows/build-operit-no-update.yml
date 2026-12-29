@@ -175,6 +175,17 @@ jobs:
           set -euo pipefail
           echo "sdk.dir=$ANDROID_HOME" > local.properties
 
+      - name: Apply Gemini Live patch
+        env:
+          PATCH_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          for n in 1 2 3; do
+            curl -fsSL "https://raw.githubusercontent.com/Regfgjunxb/operit-no-update/$PATCH_SHA/ci/gemini-live.part$n.b64" | base64 -d | gzip -d > "$RUNNER_TEMP/gemini-live.part$n.patch"
+          done
+          cat "$RUNNER_TEMP/gemini-live.part1.patch" "$RUNNER_TEMP/gemini-live.part2.patch" "$RUNNER_TEMP/gemini-live.part3.patch" > "$RUNNER_TEMP/gemini-live.patch"
+          git apply --check "$RUNNER_TEMP/gemini-live.patch"
+          git apply "$RUNNER_TEMP/gemini-live.patch"
       - name: Apply UI3 patch (Performance / Long-press select-copy / External browser)
         shell: bash
         run: |
